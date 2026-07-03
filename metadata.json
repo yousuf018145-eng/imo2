@@ -1,0 +1,6 @@
+{
+  "name": "imo2",
+  "description": "Next-generation Messaging and Video Calling platform designed for speed, clarity, and security.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

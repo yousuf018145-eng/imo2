@@ -1,0 +1,37 @@
+name = "imo2-backend"
+main = "src/worker.ts"
+compatibility_date = "2026-07-03"
+
+[vars]
+JWT_SECRET = "imo2_cloudflare_edge_jwt_super_secret"
+
+# 1. Cloudflare KV Binding (for Caching and Session Tokens)
+[[kv_namespaces]]
+binding = "SESSION_KV"
+id = "9a7b5e3c8d1a2f4e6b8c0d9e7f5a3b1c"
+
+# 2. Cloudflare R2 Binding (for Chat Media Storage like images, voice notes, video attachment uploads)
+[[r2_buckets]]
+binding = "MEDIA_R2"
+bucket_name = "imo2-chat-media"
+
+# 3. Cloudflare D1 SQL Database Binding
+[[d1_databases]]
+binding = "DB"
+database_name = "imo2-d1-db"
+database_id = "5f3e2d1c-0b9a-8f7e-6d5c-4b3a2f1e0d9c"
+
+# 4. Cloudflare Durable Objects (for real-time chat signaling & WebRTC rooms)
+[durable_objects]
+bindings = [
+  { name = "SIGNALING_ROOM", class_name = "SignalingRoom" }
+]
+
+[[migrations]]
+tag = "v1"
+new_classes = ["SignalingRoom"]
+
+# 5. Cloudflare Queues Binding (for background notifications & email dispatches)
+[[queues.producers]]
+queue = "imo2-notifications-queue"
+binding = "NOTIFICATIONS_QUEUE"
